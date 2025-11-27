@@ -1,0 +1,87 @@
+package Models;
+
+/**
+ *
+ * @author lesly
+ */
+public class Customers {
+
+private int id;
+private String full_name;
+private String address;
+private String phoneNumber;
+private String email;
+private String created;
+private String update;
+
+    public Customers(int id, String nameUser, String address, String phoneNumber, String email, String created, String update) {
+        this.id = id;
+        this.full_name = full_name;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
+        this.email = email;
+        this.created = created;
+        this.update = update;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getFull_name() {
+        return full_name;
+    }
+
+    public void setFull_name(String full_name) {
+        this.full_name = full_name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getCreated() {
+        return created;
+    }
+
+    public void setCreated(String created) {
+        this.created = created;
+    }
+
+    public String getUpdate() {
+        return update;
+    }
+
+    public void setUpdate(String update) {
+        this.update = update;
+    }
+
+
+
+
+
+}
