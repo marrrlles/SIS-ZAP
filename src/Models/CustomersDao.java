@@ -16,7 +16,7 @@ import javax.swing.JOptionPane;
  */
 public class CustomersDao {
 
-    //INSTANCIAR CONEXIÓN
+    //INSTANCIAR conexion
     ConnectionMySQL cn = new ConnectionMySQL();
     Connection conn;
     PreparedStatement pst;
