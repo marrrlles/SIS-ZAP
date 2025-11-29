@@ -4,6 +4,10 @@
  */
 package Views;
 
+import Controlles.LoginController;
+import Models.Employees;
+import Models.EmployeesDao;
+
 /**
  *
  * @author lesly
@@ -12,12 +16,17 @@ public class LoginView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginView.class.getName());
 
-     
+    //Instanciar clases
+    Employees employee = new Employees();
+    EmployeesDao employeesDao = new EmployeesDao();
+    
     public LoginView() {
         initComponents();
         setSize(930,420); //indicar que son las medidas
-        setTitle("Enter the Sistem");
         setResizable(false); //para que no se pueda modificar el tamaño por el usuario
+        //Controlador Login
+        LoginController employee_login = new LoginController(employee, employeesDao, this);
+        setTitle("Entrar al sistema");
         setLocationRelativeTo(null);// para que la persona no pueda mover la ventana
         this.repaint();//para que todos los cambios se apliquen
         

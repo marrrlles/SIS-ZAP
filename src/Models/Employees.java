@@ -1,33 +1,32 @@
 package Models;
 
 /* @author lesly*/
-
-
 public class Employees {
-private int id;
-private String name;
-private String userName;
-private String address;
-private String phoneNumber;
-private String email;
-private String password;
-private String role;
-private String created;
-private String update;
 
-public Employees(){
-    
-}
+    private int id;
+    private String full_name;
+    private String username;
+    private String address;
+    private String telephone;
+    private String email;
+    private String password;
+    private String rol;
+    private String created;
+    private String update;
+
+    public Employees() {
+
+    }
 
     public Employees(int id, String name, String userName, String address, String phoneNumber, String email, String password, String role, String created, String update) {
         this.id = id;
-        this.name = name;
-        this.userName = userName;
+        this.full_name = name;
+        this.username = userName;
         this.address = address;
-        this.phoneNumber = phoneNumber;
+        this.telephone = phoneNumber;
         this.email = email;
         this.password = password;
-        this.role = role;
+        this.rol = role;
         this.created = created;
         this.update = update;
     }
@@ -40,20 +39,20 @@ public Employees(){
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getFull_name() {
+        return full_name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFull_name(String full_name) {
+        this.full_name = full_name;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getAddress() {
@@ -64,12 +63,12 @@ public Employees(){
         this.address = address;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public String getTelephone() {
+        return telephone;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
     }
 
     public String getEmail() {
@@ -88,12 +87,12 @@ public Employees(){
         this.password = password;
     }
 
-    public String getRole() {
-        return role;
+    public String getRol() {
+        return rol;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 
     public String getCreated() {
@@ -111,6 +110,5 @@ public Employees(){
     public void setUpdate(String update) {
         this.update = update;
     }
- 
 
 }

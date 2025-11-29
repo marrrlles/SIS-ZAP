@@ -6,22 +6,26 @@ package Models;
  */
 public class Customers {
 
-private int id;
-private String full_name;
-private String address;
-private String phoneNumber;
-private String email;
-private String created;
-private String update;
+    private int id;
+    private String full_name;
+    private String address;
+    private String telephone;
+    private String email;
+    private String created;
+    private String update;
 
     public Customers(int id, String nameUser, String address, String phoneNumber, String email, String created, String update) {
         this.id = id;
         this.full_name = full_name;
         this.address = address;
-        this.phoneNumber = phoneNumber;
+        this.telephone = phoneNumber;
         this.email = email;
         this.created = created;
         this.update = update;
+    }
+
+    Customers() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     public int getId() {
@@ -48,12 +52,12 @@ private String update;
         this.address = address;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public String getTelephone() {
+        return telephone;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
     }
 
     public String getEmail() {
@@ -79,9 +83,5 @@ private String update;
     public void setUpdate(String update) {
         this.update = update;
     }
-
-
-
-
 
 }
