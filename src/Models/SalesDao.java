@@ -26,7 +26,7 @@ public class SalesDao {
     PreparedStatement pst;
     ResultSet rs;
 
-    //Registrar venta
+    //Registrar ventas
     public boolean registerSaleQuery(int customer_id, int employee_id, double total) {
         String query = "INSERT INTO sales (customer_id, employee_id, total, sale_date) VALUES (?,?,?,?)";
         Timestamp dateTime = new Timestamp(new Date().getTime());
