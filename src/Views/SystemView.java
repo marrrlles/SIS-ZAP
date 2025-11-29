@@ -4,8 +4,8 @@
  */
 package Views;
 
-import Controlles.EmployeesController;
-import Controlles.SettingsControllers;
+import Controllers.EmployeesController;
+import Controllers.SettingsControllers;
 import Models.Employees;
 import Models.EmployeesDao;
 
@@ -716,8 +716,6 @@ public class SystemView extends javax.swing.JFrame {
         panelShopping.setBackground(new java.awt.Color(227, 218, 201));
         panelShopping.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        panelNewPurchases.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
-
         jLabelPurchasesProductCode.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelPurchasesProductCode.setText("Codigo de Producto:");
 
@@ -827,7 +825,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(btnRemovePurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnConfirmPurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddProductToBuy, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(45, Short.MAX_VALUE))
+                .addContainerGap(55, Short.MAX_VALUE))
         );
         panelNewPurchasesLayout.setVerticalGroup(
             panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -860,7 +858,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelPurchaseTotalPay)
                     .addComponent(txtPurchasesTotalPay, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNewPurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(75, Short.MAX_VALUE))
         );
 
         panelShopping.add(panelNewPurchases, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 310));
@@ -883,7 +881,7 @@ public class SystemView extends javax.swing.JFrame {
         panelSales.setBackground(new java.awt.Color(227, 218, 201));
         panelSales.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "New Sale", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelSalesProductCode.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelSalesProductCode.setText("Codigo Producto:");
@@ -1074,7 +1072,7 @@ public class SystemView extends javax.swing.JFrame {
         panelCustomers.setBackground(new java.awt.Color(227, 218, 201));
         panelCustomers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelCustomerId.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelCustomerId.setText("Identificación:");
@@ -1231,7 +1229,7 @@ public class SystemView extends javax.swing.JFrame {
         panelEmployees.setBackground(new java.awt.Color(227, 218, 201));
         panelEmployees.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        panelEmployeesEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        panelEmployeesEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Employees", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelEmployeeId.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelEmployeeId.setText("Identificacion:");
@@ -1413,7 +1411,7 @@ public class SystemView extends javax.swing.JFrame {
         panelSuppliers.setBackground(new java.awt.Color(227, 218, 201));
         panelSuppliers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        panelSuppliersEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        panelSuppliersEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Suppliers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelSupplierName.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelSupplierName.setText("Nombre:");
@@ -1584,7 +1582,7 @@ public class SystemView extends javax.swing.JFrame {
         panelCategory.setBackground(new java.awt.Color(227, 218, 201));
         panelCategory.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        panelCategoryEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        panelCategoryEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Categories", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelCategoryID.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelCategoryID.setText("ID:");
@@ -1732,7 +1730,7 @@ public class SystemView extends javax.swing.JFrame {
         panelProfile.setBackground(new java.awt.Color(227, 218, 201));
         panelProfile.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        panelProfileEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, null, null, null, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
+        panelProfileEdit.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Edit Profile", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
 
         jLabelProfileIdentification.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelProfileIdentification.setText("Identificacion:");

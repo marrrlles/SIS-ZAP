@@ -4,7 +4,7 @@
  */
 package Views;
 
-import Controlles.LoginController;
+import Controllers.LoginController;
 import Models.Employees;
 import Models.EmployeesDao;
 

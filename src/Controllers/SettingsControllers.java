@@ -1,5 +1,5 @@
 
-package Controlles;
+package Controllers;
 
 import Views.SystemView;
 import java.awt.Color;
