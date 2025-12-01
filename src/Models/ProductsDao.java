@@ -28,7 +28,7 @@ public class ProductsDao {
 
     //Registrar productos
     public boolean registerProductsQuery(Products product) {
-        String query = "INSERT INTO products (code, name, description, unit_price, created, updated,category_id VALUES (?,?,?,?,?,?,?)";
+        String query = "insert into products(code, name, description, unit_price, created, update, category_id) values(?,?,?,?,?,?,?)";
         Timestamp dateTime = new Timestamp(new Date().getTime());
 
         try {

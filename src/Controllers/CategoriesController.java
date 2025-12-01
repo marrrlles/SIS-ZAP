@@ -2,6 +2,7 @@ package Controllers;
 
 import Models.Categories;
 import Models.CategoriesDao;
+import Models.DynamicComboBox;
 import static Models.EmployeesDao.role_user;
 import Views.SystemView;
 import java.awt.event.ActionEvent;
@@ -13,6 +14,7 @@ import java.awt.event.MouseListener;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 
 public class CategoriesController implements ActionListener, KeyListener, MouseListener{
     private Categories category;
@@ -28,7 +30,7 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
         //Register
         this.views.btnCategoryRegister.addActionListener(this);
         //buscar
-        this.views.txtCategorySearch.addKeyListener(this);
+        this.views.txtSearchCategory.addKeyListener(this);
         //modificar
         this.views.btnCategoryRegister.addActionListener(this);
         //tabla
@@ -39,6 +41,8 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
         this.views.btn_cancel_category.addActionListener(this);
         //menu category
         this.views.jLabelCategories.addMouseListener(this);
+        getCategoryName();
+        AutoCompleteDecorator.decorate(views.cmbProductCategory);
     }
 
     @Override
@@ -110,7 +114,7 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
 
     @Override
     public void keyReleased(KeyEvent e) {
-        if(e.getSource()==views.txtCategorySearch){
+        if(e.getSource()==views.txtSearchCategory){
             cleanTable();
             listAllCategories();
         }
@@ -160,7 +164,7 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     }
     public void listAllCategories(){
         if(rol.equals("Administrador")){
-            List<Categories> list = categoryDao.listCategoriesQuery(views.txtCategorySearch.getText());
+            List<Categories> list = categoryDao.listCategoriesQuery(views.txtSearchCategory.getText());
             model = (DefaultTableModel)views.tableCategory.getModel();
             Object[] row = new Object [2];
             for (int i=0; i<list.size();i++){
@@ -169,6 +173,16 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
                 model.addRow(row);
             }
             views.tableCategory.setModel(model);
+        }
+    }
+
+    //Mostrar el nombre de las categorias
+    public void getCategoryName(){
+        List<Categories> list = categoryDao.listCategoriesQuery(views.txtSearchCategory.getText());
+        for(int i = 0; i < list.size(); i++){
+            int id = list.get(i).getId();
+            String name = list.get(i).getName();
+            views.cmbProductCategory.addItem(new DynamicComboBox(id,name));
         }
     }
     

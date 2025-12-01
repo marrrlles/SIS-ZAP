@@ -28,7 +28,7 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
        this.views.jLabelProducts.addMouseListener(this);
        this.views.jLabelPurchases.addMouseListener(this);
        this.views.jLabelSales.addMouseListener(this);
-       this.views.jLabelCustomers.addMouseListener(this);
+//       this.views.jLabelCustomers.addMouseListener(this);
        this.views.jLabelEmployees.addMouseListener(this);
        this.views.jLabelSuppliers.addMouseListener(this);
        this.views.jLabelCategories.addMouseListener(this);
@@ -68,20 +68,20 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
         else if(e.getSource() == views.jLabelSales){
             views.panelBtnSales.setBackground(new Color (227,218,201));
         }
-        else if (e.getSource() == views.jLabelCustomers){
-            views.panelBtnCustomers.setBackground(new Color (227,218,201));
-        }
+//        else if (e.getSource() == views.jLabelCustomers){
+//            views.panelBtnEmployees.setBackground(new Color (227,218,201));
+//        }
         else if(e.getSource() == views.jLabelEmployees){
-            views.panelBtnEmployees.setBackground(new Color (227,218,201));
-        }
-        else if(e.getSource() == views.jLabelSuppliers){
             views.panelBtnSuppliers.setBackground(new Color (227,218,201));
         }
-        else if(e.getSource () == views.jLabelCategories){
+        else if(e.getSource() == views.jLabelSuppliers){
             views.panelBtnCategories.setBackground(new Color (227,218,201));
         }
-        else if(e.getSource() == views. jLabelReports){
+        else if(e.getSource () == views.jLabelCategories){
             views.panelBtnReports.setBackground(new Color (227,218,201));
+        }
+        else if(e.getSource() == views. jLabelReports){
+            views.panelBtnSettings.setBackground(new Color (227,218,201));
         }
         else if( e.getSource() == views.jLabelSettings){
             views.panelBtnSettings.setBackground(new Color (227,218,201));
@@ -100,20 +100,20 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
         else if(e.getSource() == views.jLabelSales){
             views.panelBtnSales.setBackground(new Color (140,113,97));
         }
-        else if(e.getSource() == views.jLabelCustomers){
-            views.panelBtnCustomers.setBackground(new Color (140,113,97));
-        }
+//        else if(e.getSource() == views.jLabelCustomers){
+//            views.panelBtnEmployees.setBackground(new Color (140,113,97));
+//        }
         else if(e.getSource() == views.jLabelEmployees){
-            views.panelBtnEmployees.setBackground(new Color (140,113,97));
+            views.panelBtnSuppliers.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelCategories){
-            views.panelBtnCategories.setBackground(new Color (140,113,97));
+            views.panelBtnReports.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelSuppliers){
-            views.panelBtnSuppliers.setBackground(new Color(140,113,97));
+            views.panelBtnCategories.setBackground(new Color(140,113,97));
         }
         else if(e.getSource() == views.jLabelReports){
-            views.panelBtnReports.setBackground(new Color (140,113,97));
+            views.panelBtnSettings.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelSettings){
             views.panelBtnSettings.setBackground(new Color (140,113,97));

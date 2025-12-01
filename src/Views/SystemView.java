@@ -6,6 +6,7 @@ package Views;
 
 import Controllers.CategoriesController;
 import Controllers.EmployeesController;
+import Controllers.ProductsController;
 import Controllers.SettingsControllers;
 import Controllers.SuppliersController;
 import Models.Categories;
@@ -14,6 +15,8 @@ import Models.Employees;
 import Models.EmployeesDao;
 import static Models.EmployeesDao.Name_user;
 import static Models.EmployeesDao.role_user;
+import Models.Products;
+import Models.ProductsDao;
 import Models.Suppliers;
 import Models.SuppliersDao;
 
@@ -35,6 +38,10 @@ public class SystemView extends javax.swing.JFrame {
     //Categoria
     Categories category = new Categories();
     CategoriesDao categoryDao = new CategoriesDao();
+    //Productos
+    Products product = new Products();
+    ProductsDao productDao = new ProductsDao();
+    
 
     public SystemView() {
         initComponents();
@@ -58,6 +65,9 @@ public class SystemView extends javax.swing.JFrame {
         //controlador categorias
         CategoriesController category_section = new CategoriesController(category, categoryDao, this);
         category_section.listAllCategories();
+        //Controlador de Productos
+        ProductsController product_section = new ProductsController(product, productDao, this) {};
+        product_section.listAllProducts();
     }
 
     public String titleInterface(){
@@ -75,8 +85,6 @@ public class SystemView extends javax.swing.JFrame {
         jLabelProducts = new javax.swing.JLabel();
         panelBtnPurchases = new javax.swing.JPanel();
         jLabelPurchases = new javax.swing.JLabel();
-        panelBtnCustomers = new javax.swing.JPanel();
-        jLabelCustomers = new javax.swing.JLabel();
         panelBtnEmployees = new javax.swing.JPanel();
         jLabelEmployees = new javax.swing.JLabel();
         panelBtnSuppliers = new javax.swing.JPanel();
@@ -110,7 +118,7 @@ public class SystemView extends javax.swing.JFrame {
         txtProductName = new javax.swing.JTextField();
         txtProductPrice = new javax.swing.JTextField();
         txtProductDescription = new javax.swing.JTextField();
-        txtID = new javax.swing.JTextField();
+        txtProductID = new javax.swing.JTextField();
         cmbProductCategory = new javax.swing.JComboBox<>();
         btnRegisterProduct = new javax.swing.JButton();
         btnUpdateProduct = new javax.swing.JButton();
@@ -172,26 +180,6 @@ public class SystemView extends javax.swing.JFrame {
         btnSalesNew = new javax.swing.JButton();
         tableSales = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        panelCustomers = new javax.swing.JPanel();
-        jPanel10 = new javax.swing.JPanel();
-        jLabelCustomerId = new javax.swing.JLabel();
-        jLabel6CustomerName = new javax.swing.JLabel();
-        jLabelCustomerAddress = new javax.swing.JLabel();
-        jLabelCustomerPhoneNumber = new javax.swing.JLabel();
-        jLabelCustomerEmail = new javax.swing.JLabel();
-        txtCustomerId = new javax.swing.JTextField();
-        txtCustomerName = new javax.swing.JTextField();
-        txtCustomerAddress = new javax.swing.JTextField();
-        txtCustomerPhone = new javax.swing.JTextField();
-        txtCustomerMail = new javax.swing.JTextField();
-        btnCustomerRegister = new javax.swing.JButton();
-        btnCustomerUpdate = new javax.swing.JButton();
-        btnCustomerDelete = new javax.swing.JButton();
-        btnCustomerCancel = new javax.swing.JButton();
-        jLabelSearchCustomers = new javax.swing.JLabel();
-        txtSearchCustomer = new javax.swing.JTextField();
-        jScrollPaneCustomers = new javax.swing.JScrollPane();
-        tableCustomers = new javax.swing.JTable();
         panelEmployees = new javax.swing.JPanel();
         panelEmployeesEdit = new javax.swing.JPanel();
         jLabelEmployeeId = new javax.swing.JLabel();
@@ -253,7 +241,7 @@ public class SystemView extends javax.swing.JFrame {
         btnCategoryDelete = new javax.swing.JButton();
         btn_cancel_category = new javax.swing.JButton();
         jLabelCategorySearch = new javax.swing.JLabel();
-        txtCategorySearch = new javax.swing.JTextField();
+        txtSearchCategory = new javax.swing.JTextField();
         jScrollPaneCategory = new javax.swing.JScrollPane();
         tableCategory = new javax.swing.JTable();
         panelReports = new javax.swing.JPanel();
@@ -335,30 +323,6 @@ public class SystemView extends javax.swing.JFrame {
 
         panelBotones.add(panelBtnPurchases, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 200, 35));
 
-        panelBtnCustomers.setBackground(new java.awt.Color(140, 113, 97));
-
-        jLabelCustomers.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        jLabelCustomers.setForeground(new java.awt.Color(255, 255, 255));
-        jLabelCustomers.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/person.png"))); // NOI18N
-        jLabelCustomers.setText("   Clientes");
-        jLabelCustomers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
-        javax.swing.GroupLayout panelBtnCustomersLayout = new javax.swing.GroupLayout(panelBtnCustomers);
-        panelBtnCustomers.setLayout(panelBtnCustomersLayout);
-        panelBtnCustomersLayout.setHorizontalGroup(
-            panelBtnCustomersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnCustomersLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jLabelCustomers, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        panelBtnCustomersLayout.setVerticalGroup(
-            panelBtnCustomersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelCustomers, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-        );
-
-        panelBotones.add(panelBtnCustomers, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 200, 35));
-
         panelBtnEmployees.setBackground(new java.awt.Color(140, 113, 97));
 
         jLabelEmployees.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
@@ -371,17 +335,17 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnEmployees.setLayout(panelBtnEmployeesLayout);
         panelBtnEmployeesLayout.setHorizontalGroup(
             panelBtnEmployeesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnEmployeesLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnEmployeesLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(jLabelEmployees, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnEmployeesLayout.setVerticalGroup(
             panelBtnEmployeesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelEmployees, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelEmployees, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
         );
 
-        panelBotones.add(panelBtnEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 200, 35));
+        panelBotones.add(panelBtnEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 200, 35));
 
         panelBtnSuppliers.setBackground(new java.awt.Color(140, 113, 97));
 
@@ -395,17 +359,17 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnSuppliers.setLayout(panelBtnSuppliersLayout);
         panelBtnSuppliersLayout.setHorizontalGroup(
             panelBtnSuppliersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnSuppliersLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnSuppliersLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(jLabelSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnSuppliersLayout.setVerticalGroup(
             panelBtnSuppliersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
-        panelBotones.add(panelBtnSuppliers, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 320, 200, 35));
+        panelBotones.add(panelBtnSuppliers, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 200, 35));
 
         panelBtnCategories.setBackground(new java.awt.Color(140, 113, 97));
 
@@ -419,17 +383,17 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnCategories.setLayout(panelBtnCategoriesLayout);
         panelBtnCategoriesLayout.setHorizontalGroup(
             panelBtnCategoriesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnCategoriesLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jLabelCategories, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnCategoriesLayout.createSequentialGroup()
+                .addContainerGap(26, Short.MAX_VALUE)
+                .addComponent(jLabelCategories, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         panelBtnCategoriesLayout.setVerticalGroup(
             panelBtnCategoriesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelCategories, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelCategories, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
         );
 
-        panelBotones.add(panelBtnCategories, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 380, 200, 35));
+        panelBotones.add(panelBtnCategories, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 320, 200, 35));
 
         panelBtnReports.setBackground(new java.awt.Color(140, 113, 97));
 
@@ -443,17 +407,17 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnReports.setLayout(panelBtnReportsLayout);
         panelBtnReportsLayout.setHorizontalGroup(
             panelBtnReportsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnReportsLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnReportsLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(jLabelReports, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnReportsLayout.setVerticalGroup(
             panelBtnReportsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelReports, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelReports, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
-        panelBotones.add(panelBtnReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 440, 200, 35));
+        panelBotones.add(panelBtnReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 380, 200, 35));
 
         panelBtnSettings.setBackground(new java.awt.Color(140, 113, 97));
 
@@ -467,17 +431,17 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnSettings.setLayout(panelBtnSettingsLayout);
         panelBtnSettingsLayout.setHorizontalGroup(
             panelBtnSettingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelBtnSettingsLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnSettingsLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
                 .addComponent(jLabelSettings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnSettingsLayout.setVerticalGroup(
             panelBtnSettingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelSettings, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelSettings, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
         );
 
-        panelBotones.add(panelBtnSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 500, 200, 35));
+        panelBotones.add(panelBtnSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 440, 200, 35));
 
         panelBtnSales.setBackground(new java.awt.Color(140, 113, 97));
         panelBtnSales.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -595,9 +559,9 @@ public class SystemView extends javax.swing.JFrame {
             }
         });
 
-        txtID.setEditable(false);
-        txtID.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtID.setEnabled(false);
+        txtProductID.setEditable(false);
+        txtProductID.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        txtProductID.setEnabled(false);
 
         cmbProductCategory.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cmbProductCategory.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -671,7 +635,7 @@ public class SystemView extends javax.swing.JFrame {
                         .addComponent(btnRegisterProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel8Layout.createSequentialGroup()
                         .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtProductID, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbProductCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(93, 93, 93)
                         .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -704,7 +668,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtProductPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtProductID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnDeleteProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
                 .addComponent(btnCancelProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -839,11 +803,11 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(cmbPurchaseSuppliers, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(70, 70, 70)
                 .addGroup(panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabelPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelPurchaseSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelPurchaseID, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelPurchaseTotalPay, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15)
+                    .addComponent(jLabelPurchaseTotalPay, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtPurchaseSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1099,163 +1063,6 @@ public class SystemView extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Ventas", panelSales);
 
-        panelCustomers.setBackground(new java.awt.Color(227, 218, 201));
-        panelCustomers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 14))); // NOI18N
-
-        jLabelCustomerId.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelCustomerId.setText("Identificación:");
-
-        jLabel6CustomerName.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabel6CustomerName.setText("Nombre:");
-
-        jLabelCustomerAddress.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelCustomerAddress.setText("Dirección:");
-
-        jLabelCustomerPhoneNumber.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelCustomerPhoneNumber.setText("Celular:");
-
-        jLabelCustomerEmail.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelCustomerEmail.setText("e-mail:");
-
-        txtCustomerId.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtCustomerId.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtCustomerIdActionPerformed(evt);
-            }
-        });
-
-        txtCustomerName.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        txtCustomerName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtCustomerNameActionPerformed(evt);
-            }
-        });
-
-        txtCustomerAddress.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-
-        txtCustomerPhone.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-
-        txtCustomerMail.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-
-        btnCustomerRegister.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnCustomerRegister.setText("Registrar");
-        btnCustomerRegister.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
-        btnCustomerUpdate.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnCustomerUpdate.setText("Actualizar");
-        btnCustomerUpdate.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnCustomerUpdate.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCustomerUpdateActionPerformed(evt);
-            }
-        });
-
-        btnCustomerDelete.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnCustomerDelete.setText("Borrar");
-        btnCustomerDelete.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnCustomerDelete.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCustomerDeleteActionPerformed(evt);
-            }
-        });
-
-        btnCustomerCancel.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnCustomerCancel.setText("Cancelar");
-        btnCustomerCancel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
-        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
-        jPanel10.setLayout(jPanel10Layout);
-        jPanel10Layout.setHorizontalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabelCustomerAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6CustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelCustomerId, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtCustomerId, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(70, 70, 70)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel10Layout.createSequentialGroup()
-                        .addComponent(jLabelCustomerPhoneNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)
-                        .addComponent(txtCustomerPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel10Layout.createSequentialGroup()
-                        .addComponent(jLabelCustomerEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)
-                        .addComponent(txtCustomerMail, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnCustomerRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(82, Short.MAX_VALUE))
-        );
-        jPanel10Layout.setVerticalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelCustomerId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelCustomerPhoneNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6CustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelCustomerEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerMail, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelCustomerAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCustomerAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCustomerDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addComponent(btnCustomerCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(30, Short.MAX_VALUE))
-        );
-
-        panelCustomers.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 282));
-
-        jLabelSearchCustomers.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelSearchCustomers.setText("Buscar:");
-        panelCustomers.add(jLabelSearchCustomers, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 310, 60, 30));
-
-        txtSearchCustomer.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        panelCustomers.add(txtSearchCustomer, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, 160, 30));
-
-        tableCustomers.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "Identificacion", "Nombre", "Dirección", "Celular", "e-mail"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPaneCustomers.setViewportView(tableCustomers);
-
-        panelCustomers.add(jScrollPaneCustomers, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 350, 920, 140));
-
-        jTabbedPane1.addTab("Clientes", panelCustomers);
-
         panelEmployees.setBackground(new java.awt.Color(227, 218, 201));
         panelEmployees.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -1294,6 +1101,11 @@ public class SystemView extends javax.swing.JFrame {
         cmbEmployeeRole.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         cmbEmployeeRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrator", "Assistant" }));
         cmbEmployeeRole.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        cmbEmployeeRole.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbEmployeeRoleActionPerformed(evt);
+            }
+        });
 
         txtEmployeeAddress.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
@@ -1701,8 +1513,8 @@ public class SystemView extends javax.swing.JFrame {
         jLabelCategorySearch.setText("Buscar:");
         panelCategory.add(jLabelCategorySearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 20, -1, 30));
 
-        txtCategorySearch.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        panelCategory.add(txtCategorySearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 20, 290, 30));
+        txtSearchCategory.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        panelCategory.add(txtSearchCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 20, 290, 30));
 
         tableCategory.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         tableCategory.setModel(new javax.swing.table.DefaultTableModel(
@@ -1954,18 +1766,6 @@ public class SystemView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAddProductToBuyActionPerformed
 
-    private void btnCustomerUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCustomerUpdateActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnCustomerUpdateActionPerformed
-
-    private void txtCustomerIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCustomerIdActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtCustomerIdActionPerformed
-
-    private void txtCustomerNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCustomerNameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtCustomerNameActionPerformed
-
     private void txtEmployeePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmployeePasswordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEmployeePasswordActionPerformed
@@ -1990,10 +1790,6 @@ public class SystemView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEmployeeUpdateActionPerformed
 
-    private void btnCustomerDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCustomerDeleteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnCustomerDeleteActionPerformed
-
     private void btnSalesAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalesAddActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSalesAddActionPerformed
@@ -2001,6 +1797,10 @@ public class SystemView extends javax.swing.JFrame {
     private void btn_cancel_categoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_categoryActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_cancel_categoryActionPerformed
+
+    private void cmbEmployeeRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEmployeeRoleActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbEmployeeRoleActionPerformed
 
     /**
      * @param args the command line arguments
@@ -2030,23 +1830,19 @@ public class SystemView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JTable TableShopping;
     public javax.swing.JButton btnAddProductToBuy;
-    private javax.swing.JButton btnCancelProduct;
+    public javax.swing.JButton btnCancelProduct;
     public javax.swing.JButton btnCategoryDelete;
     public javax.swing.JButton btnCategoryRegister;
     public javax.swing.JButton btnCategoryUpdate;
     public javax.swing.JButton btnConfirmPurchase;
-    public javax.swing.JButton btnCustomerCancel;
-    public javax.swing.JButton btnCustomerDelete;
-    public javax.swing.JButton btnCustomerRegister;
-    public javax.swing.JButton btnCustomerUpdate;
-    private javax.swing.JButton btnDeleteProduct;
+    public javax.swing.JButton btnDeleteProduct;
     public javax.swing.JButton btnEmployeeCancel;
     public javax.swing.JButton btnEmployeeDelete;
     public javax.swing.JButton btnEmployeeRegister;
     public javax.swing.JButton btnEmployeeUpdate;
     public javax.swing.JButton btnLoginOut;
     public javax.swing.JButton btnNewPurchase;
-    private javax.swing.JButton btnRegisterProduct;
+    public javax.swing.JButton btnRegisterProduct;
     public javax.swing.JButton btnRemovePurchase;
     public javax.swing.JButton btnSalesAdd;
     public javax.swing.JButton btnSalesBuy;
@@ -2056,7 +1852,7 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JButton btnSupplierDelete;
     public javax.swing.JButton btnSupplierRegister;
     public javax.swing.JButton btnSupplierUpdate;
-    private javax.swing.JButton btnUpdateProduct;
+    public javax.swing.JButton btnUpdateProduct;
     private javax.swing.JButton btnUser;
     public javax.swing.JButton btn_cancel_category;
     public javax.swing.JComboBox<String> cmbEmployeeRole;
@@ -2065,18 +1861,12 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JComboBox<String> cmbSupplierCity;
     public javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel6CustomerName;
     public javax.swing.JLabel jLabelCategories;
     private javax.swing.JLabel jLabelCategory;
     private javax.swing.JLabel jLabelCategoryID;
     private javax.swing.JLabel jLabelCategoryName;
     private javax.swing.JLabel jLabelCategorySearch;
     private javax.swing.JLabel jLabelCode;
-    private javax.swing.JLabel jLabelCustomerAddress;
-    private javax.swing.JLabel jLabelCustomerEmail;
-    private javax.swing.JLabel jLabelCustomerId;
-    private javax.swing.JLabel jLabelCustomerPhoneNumber;
-    public javax.swing.JLabel jLabelCustomers;
     private javax.swing.JLabel jLabelDescription;
     private javax.swing.JLabel jLabelEmployeeAddress;
     private javax.swing.JLabel jLabelEmployeeEmail;
@@ -2122,7 +1912,6 @@ public class SystemView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelSalesStock;
     private javax.swing.JLabel jLabelSalesSubtotal;
     private javax.swing.JLabel jLabelSearch;
-    private javax.swing.JLabel jLabelSearchCustomers;
     private javax.swing.JLabel jLabelSearchEmployee;
     public javax.swing.JLabel jLabelSettings;
     private javax.swing.JLabel jLabelSupplierAddress;
@@ -2135,23 +1924,20 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JLabel jLabelSuppliers;
     private javax.swing.JLabel jLabelSuppliersSearch;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPaneCategory;
-    private javax.swing.JScrollPane jScrollPaneCustomers;
     private javax.swing.JScrollPane jScrollPaneEmployees;
     private javax.swing.JScrollPane jScrollPaneProducts;
     private javax.swing.JScrollPane jScrollPaneReports;
     private javax.swing.JScrollPane jScrollPaneShoppping;
     private javax.swing.JScrollPane jScrollPaneSuppliers;
     public javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTable jTable1;
+    public javax.swing.JTable jTable1;
     public javax.swing.JLabel label_name_employee;
     public javax.swing.JLabel label_name_rol;
     private javax.swing.JPanel panelBotones;
     public javax.swing.JPanel panelBtnCategories;
-    public javax.swing.JPanel panelBtnCustomers;
     public javax.swing.JPanel panelBtnEmployees;
     public javax.swing.JPanel panelBtnProducts;
     public javax.swing.JPanel panelBtnPurchases;
@@ -2161,7 +1947,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JPanel panelBtnSuppliers;
     private javax.swing.JPanel panelCategory;
     private javax.swing.JPanel panelCategoryEdit;
-    private javax.swing.JPanel panelCustomers;
     private javax.swing.JPanel panelEmployees;
     private javax.swing.JPanel panelEmployeesEdit;
     private javax.swing.JPanel panelLogo;
@@ -2178,19 +1963,12 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTable tableAllPurchases;
     public javax.swing.JTable tableAllSales;
     public javax.swing.JTable tableCategory;
-    public javax.swing.JTable tableCustomers;
     public javax.swing.JTable tableEmployees;
     public javax.swing.JTable tableProducts;
     public javax.swing.JScrollPane tableSales;
     public javax.swing.JTable tableSuppliers;
     public javax.swing.JTextField txtCategoryID;
     public javax.swing.JTextField txtCategoryName;
-    public javax.swing.JTextField txtCategorySearch;
-    public javax.swing.JTextField txtCustomerAddress;
-    public javax.swing.JTextField txtCustomerId;
-    public javax.swing.JTextField txtCustomerMail;
-    public javax.swing.JTextField txtCustomerName;
-    public javax.swing.JTextField txtCustomerPhone;
     public javax.swing.JTextField txtEmployeId;
     public javax.swing.JTextField txtEmployeeAddress;
     public javax.swing.JTextField txtEmployeeEmail;
@@ -2198,10 +1976,10 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JPasswordField txtEmployeePassword;
     public javax.swing.JTextField txtEmployeePhone;
     public javax.swing.JTextField txtEmployeeUser;
-    public javax.swing.JTextField txtID;
     private javax.swing.JLabel txtPV;
     public javax.swing.JTextField txtProductCode;
     public javax.swing.JTextField txtProductDescription;
+    public javax.swing.JTextField txtProductID;
     public javax.swing.JTextField txtProductName;
     public javax.swing.JTextField txtProductPrice;
     public javax.swing.JTextField txtProfileAddress;
@@ -2228,7 +2006,7 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTextField txtSalesQuantity;
     public javax.swing.JTextField txtSalesStock;
     public javax.swing.JTextField txtSalesSubtotal;
-    public javax.swing.JTextField txtSearchCustomer;
+    public javax.swing.JTextField txtSearchCategory;
     public javax.swing.JTextField txtSearchEmployee;
     public javax.swing.JTextField txtSearchProduct;
     public javax.swing.JTextField txtSupplierAddress;
