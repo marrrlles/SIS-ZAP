@@ -55,7 +55,7 @@ public class SuppliersDao {
     public List listSuppliersQuery(String value) {
         List<Suppliers> list_suppliers = new ArrayList();
         String query = "SELECT * FROM suppliers";
-        String query_search_suppliers = "SELECT * FROM suppliers WHERE name LIKE '%" + value + "%'";
+        String query_search_suppliers = "SELECT * FROM suppliers WHERE name LIKE '%"+value+"%'";
         try {
             conn = cn.getConnection();
             if (value.equalsIgnoreCase("")) {

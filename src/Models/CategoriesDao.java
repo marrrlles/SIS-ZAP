@@ -45,7 +45,7 @@ public class CategoriesDao {
     }
 
     //Listar categorias
-    public List listCategories(String value) {
+    public List listCategoriesQuery(String value) {
         List<Categories> list_categories = new ArrayList();
         String query = "SELECT * FROM categories";
         String query_search_category = "SELECT * FROM categories WHERE name LIKE '%" + value + "%'";
@@ -90,7 +90,7 @@ public class CategoriesDao {
 
     //Eliminar categoria
     public boolean deleteCategoriesQuery(int id) {
-        String query = "DELETE FROM categories WHERE id = " + id;
+        String query = "DELETE FROM categories WHERE id = " +id;
         try {
             conn = cn.getConnection();
             pst = conn.prepareStatement(query);

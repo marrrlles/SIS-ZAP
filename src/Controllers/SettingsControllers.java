@@ -1,6 +1,12 @@
 
 package Controllers;
 
+import Models.EmployeesDao;
+import static Models.EmployeesDao.Name_user;
+import static Models.EmployeesDao.address_user;
+import static Models.EmployeesDao.email_user;
+import static Models.EmployeesDao.idUser;
+import static Models.EmployeesDao.phoneNumber_user;
 import Views.SystemView;
 import java.awt.Color;
 import java.awt.event.MouseEvent;
@@ -28,6 +34,7 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
        this.views.jLabelCategories.addMouseListener(this);
        this.views.jLabelReports.addMouseListener(this);
        this.views.jLabelSettings.addMouseListener(this);
+       Profile();
     }
 
     @Override
@@ -111,6 +118,14 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
         else if(e.getSource() == views.jLabelSettings){
             views.panelBtnSettings.setBackground(new Color (140,113,97));
         }
+    }
+
+    private void Profile() {
+        this.views.txtProfileIdentification.setText(""+idUser);
+        this.views.txtProfileName.setText(Name_user);
+        this.views.txtProfileAddress.setText(address_user);
+        this.views.txtProfilePhone.setText(phoneNumber_user);
+        this.views.txtProfileEmail.setText(email_user);
     }
     
 }

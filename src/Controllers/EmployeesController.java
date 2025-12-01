@@ -47,6 +47,10 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
         this.views.btnEmployeeDelete.addActionListener(this);
         //Boton de cancelar
         this.views.btnEmployeeCancel.addActionListener(this);
+        //Boton de modificar password
+        this.views.jButton1.addActionListener(this);
+        //Colocar el label a la escucha
+        this.views.jLabelEmployees.addMouseListener(this);
     }
 
     @Override
@@ -132,6 +136,23 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
             views.txtEmployeePassword.setEnabled(true);
             views.txtEmployeId.setEditable(true);
             views.txtEmployeId.setEnabled(true);
+        }else if(e.getSource()==views.jButton1){
+            String password =String.valueOf(views.txtProfileNewPassword.getPassword());
+            String password_confirm = String. valueOf(views.txtProfileConfirmPassword.getPassword());
+            if(!password.equals("")&&!password_confirm.equals("")){
+                if(password.equals(password_confirm)){
+                    employee.setPassword(String.valueOf(views.txtProfileNewPassword.getPassword()));
+                    if(employeeDao.updateEmployeePassword(employee)!=false){
+                        JOptionPane.showMessageDialog(null, "Se modifico correctamente la contraseña");
+                    }else{
+                        JOptionPane.showMessageDialog(null, "Ha ocurrido un error al modificar contraseña");
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden");
+                }
+            }else{
+                JOptionPane.showMessageDialog(null, "Todos los campos son obligatorios");
+            }
         }
     }
 
@@ -182,6 +203,17 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
             views.txtEmployeId.setEditable(false);
             views.txtEmployeePassword.setEnabled(false);
             views.btnEmployeeRegister.setEnabled(false);
+        }else if(e.getSource()==views.jLabelEmployees){
+            if(rol.equals("Administrador")){
+                views.jTabbedPane1.setSelectedIndex(3);
+                cleanTable();
+                cleanFields();
+                listAllEmployees();
+            }else{
+                views.jTabbedPane1.setEnabledAt(3, false);
+                views.jLabelEmployees.setEnabled(false);
+                JOptionPane.showMessageDialog(null, "No tiens privilegios de Administrador para acceder a Emepleados");
+            }
         }
     }
 

@@ -237,8 +237,9 @@ public class EmployeesDao {
     }
 
     // Change password
-    public boolean deleteEmployeePassword(Employees employee) throws ClassNotFoundException {
-        String query = "UPDATE employees SET password = ? WHERE userName = '" + userName_user + "'"; //actualizar contraseña solo si el usario es el que esta en sesión
+    public boolean updateEmployeePassword(Employees employee){
+        //String query = "UPDATE employees SET password = ? WHERE userName = '" + userName_user + "'"; //actualizar contraseña solo si el usario es el que esta en sesión
+        String query = "UPDATE employess SET password = ? WHERE userName = '"+ userName_user + "'";
         try {
             conn = cn.getConnection();
             pst = conn.prepareStatement(query);
@@ -246,7 +247,7 @@ public class EmployeesDao {
             pst.executeUpdate();
             return true;
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "An error ocurred while trying to change the password"); //ha ocurrido un error al querer modificar la contraseña
+            JOptionPane.showMessageDialog(null, "Ha ocurrido un error al quere modificar el Password:"+ ""+e); //ha ocurrido un error al querer modificar la contraseña
             return false;
         }
     }
