@@ -43,6 +43,14 @@ public abstract class ProductsController implements ActionListener, MouseListene
         this.views.tableProducts.addMouseListener(this);
         //Buscar
         this.views.txtSearchProduct.addKeyListener(this);
+        //Modificar
+        this.views.btnUpdateProduct.addActionListener(this);
+        //Eliminar
+        this.views.btnDeleteProduct.addActionListener(this);
+        //Cancelar
+        this.views.btnCancelProduct.addActionListener(this);
+        //Label
+        this.views.jLabelProducts.addMouseListener(this);
     }
 
     @Override
@@ -64,13 +72,67 @@ public abstract class ProductsController implements ActionListener, MouseListene
 
                 if (productsDao.registerProductsQuery(product)) {
                     cleanTable();
+                    cleanFields();
                     listAllProducts();
                     JOptionPane.showMessageDialog(null, "Producto registrado con exito");
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al registrar producto ");
                 }
             }
+        }else if(e.getSource()==views.btnUpdateProduct){
+            if (views.txtProductCode.getText().equals("")
+                    || views.txtProductName.getText().equals("")
+                    || views.txtProductDescription.getText().equals("")
+                    || views.txtProductPrice.getText().equals("")
+                    || views.cmbProductCategory.getSelectedItem().toString().equals("")) {
+                JOptionPane.showMessageDialog(null, "Todos los campos son obligatorios");
+                } else {
+                product.setCode(Integer.parseInt(views.txtProductCode.getText()));
+                product.setName(views.txtProductName.getText().trim());
+                product.setDescription(views.txtProductDescription.getText().trim());
+                product.setUnit_price(Double.parseDouble(views.txtProductPrice.getText()));
+                DynamicComboBox category_id = (DynamicComboBox)views.cmbProductCategory.getSelectedItem();
+                product.setCategory_id(category_id.getId());
+                product.setId(Integer.parseInt(views.txtProductID.getText()));
+                if(productsDao.updateProductQuery(product)){
+                    cleanTable();
+                    cleanFields();
+                    listAllProducts();
+                    JOptionPane.showMessageDialog(null, "Producto modificado con exito");
+                }else{
+                    JOptionPane.showMessageDialog(null, "Error al modificar el producto");
+                }
+            }
+        }else if(e.getSource()==views.btnDeleteProduct){
+            int row = views.tableProducts.getSelectedRow();
+            if(row== -1){
+                JOptionPane.showMessageDialog(null, "Debes seleccionar un producto para poder eliminarlo");
+            }else{
+                int id = Integer.parseInt(views.tableProducts.getValueAt(row,0).toString());
+                int question = JOptionPane.showConfirmDialog(null, "¿En realidad quieres eliminar este producto?");
+                if(question==0 && productsDao.deleteProductQuery(id)!=false){
+                    cleanFields();
+                    cleanTable();
+                    listAllProducts();
+                    views.btnRegisterProduct.setEnabled(true);
+                    JOptionPane.showMessageDialog(null, "Producto eliminado con exito");
+                }else{
+                    JOptionPane.showMessageDialog(null, "Error al eliminar el producto");
+                }
+            }
+            
+        }else if(e.getSource()== views.btnCancelProduct){
+            cleanFields();
+            views.btnRegisterProduct.setEnabled(true);
+            
         }
+    }
+    public void cleanFields(){
+        views.txtProductID.setText("");
+        views.txtProductCode.setText("");
+        views.txtProductName.setText("");
+        views.txtProductDescription.setText("");
+        views.txtProductPrice.setText("");
     }
 
     public void listAllProducts() {
@@ -117,6 +179,11 @@ public abstract class ProductsController implements ActionListener, MouseListene
             views.cmbProductCategory.setSelectedItem(new DynamicComboBox(product.getCategory_id(), product.getCategory_name()));
             views.btnRegisterProduct.setEnabled(false);
 
+        }else if(e.getSource()==views.jLabelProducts){
+            views.jTabbedPane1.setSelectedIndex(0);
+            cleanFields();
+            cleanTable();
+            listAllProducts();
         }
     }
 
