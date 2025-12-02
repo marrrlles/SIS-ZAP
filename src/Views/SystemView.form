@@ -115,14 +115,14 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="jLabelPurchases" pref="169" max="32767" attributes="0"/>
+                      <Component id="jLabelPurchases" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelPurchases" alignment="0" pref="35" max="32767" attributes="0"/>
+                  <Component id="jLabelPurchases" alignment="0" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
           </Layout>
@@ -169,14 +169,14 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="jLabelEmployees" pref="169" max="32767" attributes="0"/>
+                      <Component id="jLabelEmployees" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelEmployees" alignment="1" pref="35" max="32767" attributes="0"/>
+                  <Component id="jLabelEmployees" alignment="1" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
           </Layout>
@@ -223,7 +223,7 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="jLabelSuppliers" pref="169" max="32767" attributes="0"/>
+                      <Component id="jLabelSuppliers" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -276,7 +276,7 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace pref="26" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
                       <Component id="jLabelCategories" min="-2" pref="168" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
@@ -284,7 +284,7 @@
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelCategories" alignment="1" pref="35" max="32767" attributes="0"/>
+                  <Component id="jLabelCategories" alignment="1" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
           </Layout>
@@ -331,7 +331,7 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="jLabelReports" pref="169" max="32767" attributes="0"/>
+                      <Component id="jLabelReports" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -392,7 +392,7 @@
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelSettings" alignment="1" pref="35" max="32767" attributes="0"/>
+                  <Component id="jLabelSettings" alignment="1" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
           </Layout>
@@ -442,14 +442,14 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="jLabelSales" pref="169" max="32767" attributes="0"/>
+                      <Component id="jLabelSales" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabelSales" alignment="0" pref="35" max="32767" attributes="0"/>
+                  <Component id="jLabelSales" alignment="0" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
           </Layout>
@@ -493,16 +493,14 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="jLabelLogo">
           <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="61" green="71" red="8c" type="rgb"/>
-            </Property>
+            <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/Images/Zap.png"/>
+              <Image iconType="3" name="/Images/zapateria1.png"/>
             </Property>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="20" y="0" width="220" height="150"/>
+              <AbsoluteConstraints x="0" y="0" width="200" height="100"/>
             </Constraint>
           </Constraints>
         </Component>
@@ -687,7 +685,7 @@
                               <Component id="txtProductName" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
                               <Component id="txtProductPrice" min="-2" pref="165" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="0" pref="130" max="32767" attributes="0"/>
+                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
                                   <Component id="jLabelCategory" min="-2" max="-2" attributes="0"/>
@@ -720,7 +718,7 @@
                               </Group>
                               <Component id="btnCancelProduct" min="-2" pref="105" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="25" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -755,7 +753,7 @@
                               <Component id="txtProductID" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="btnDeleteProduct" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="54" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Component id="btnCancelProduct" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                       </Group>
@@ -1095,12 +1093,12 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jLabelPurchasesProductCode" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
                               <Component id="jLabelPurchasesProductName" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
                               <Component id="jLabelPurchasesProductQuantity" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
                               <Component id="jLabelPurchasesSupplier" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
+                              <Component id="jLabelPurchasesProductCode" min="-2" pref="129" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="txtPurchaseProductCode" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
                               <Component id="txtPurchaseProductName" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
@@ -1128,7 +1126,7 @@
                               <Component id="btnConfirmPurchase" min="-2" pref="105" max="-2" attributes="0"/>
                               <Component id="btnAddProductToBuy" min="-2" pref="105" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="55" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -1143,7 +1141,7 @@
                               <Component id="txtPurchasePrice" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="btnAddProductToBuy" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabelPurchasesProductName" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="txtPurchaseProductName" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
@@ -1167,7 +1165,7 @@
                               <Component id="txtPurchasesTotalPay" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="btnNewPurchase" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="75" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -1180,6 +1178,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Codigo de Producto:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchasesProductName">
                   <Properties>
@@ -1188,6 +1189,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Producto:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchasesProductQuantity">
                   <Properties>
@@ -1196,6 +1200,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cantidad:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchasesSupplier">
                   <Properties>
@@ -1204,6 +1211,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Proveedor:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JTextField" name="txtPurchaseProductCode">
                   <Properties>
@@ -1211,6 +1221,9 @@
                       <Font name="Times New Roman" size="14" style="0"/>
                     </Property>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPurchaseProductCodeActionPerformed"/>
+                  </Events>
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
                   </AuxValues>
@@ -1248,7 +1261,7 @@
                     </Property>
                   </Properties>
                   <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
                   </AuxValues>
                 </Component>
@@ -1259,6 +1272,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Precio de compra:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchaseSubtotal">
                   <Properties>
@@ -1267,6 +1283,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Subtotal:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchaseID">
                   <Properties>
@@ -1275,6 +1294,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="ID:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelPurchaseTotalPay">
                   <Properties>
@@ -1283,6 +1305,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Total:"/>
                   </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JTextField" name="txtPurchasePrice">
                   <Properties>
@@ -1407,7 +1432,7 @@
 
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
-                <Component class="javax.swing.JTable" name="TableShopping">
+                <Component class="javax.swing.JTable" name="tableCompras">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Times New Roman" size="12" style="0"/>
@@ -1841,7 +1866,7 @@
 
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
-                <Component class="javax.swing.JTable" name="jTable1">
+                <Component class="javax.swing.JTable" name="tableVentas">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="6" rowCount="0">
@@ -1969,14 +1994,14 @@
                               <Component id="txtEmployeeEmail" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
                               <Component id="txtEmployeePassword" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="106" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="btnEmployeeCancel" min="-2" pref="105" max="-2" attributes="0"/>
                               <Component id="btnEmployeeDelete" min="-2" pref="105" max="-2" attributes="0"/>
                               <Component id="btnEmployeeUpdate" min="-2" pref="105" max="-2" attributes="0"/>
                               <Component id="btnEmployeeRegister" min="-2" pref="105" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="84" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -2399,7 +2424,7 @@
                               <Component id="jLabelSupplierEmail" alignment="0" min="-2" pref="90" max="-2" attributes="0"/>
                               <Component id="jLabelSupplierName" min="-2" pref="90" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="18" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="103" groupAlignment="1" attributes="0">
                                   <Component id="txtSupplierPhone" min="-2" pref="165" max="-2" attributes="0"/>
@@ -2437,7 +2462,7 @@
                               </Group>
                               <Component id="btnSupplierCancel" min="-2" pref="105" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="29" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -2474,7 +2499,7 @@
                               <Component id="txtSupplierEmail" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="btnSupplierCancel" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="20" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -2842,7 +2867,7 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
                                           <Component id="txtCategoryName" min="-2" pref="165" max="-2" attributes="0"/>
-                                          <EmptySpace pref="91" max="32767" attributes="0"/>
+                                          <EmptySpace max="32767" attributes="0"/>
                                           <Component id="btnCategoryUpdate" min="-2" pref="105" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
@@ -2879,7 +2904,7 @@
                           </Group>
                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                           <Component id="btnCategoryDelete" min="-2" pref="30" max="-2" attributes="0"/>
-                          <EmptySpace pref="29" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Component id="btn_cancel_category" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
@@ -3323,7 +3348,7 @@
                                   <Component id="txtProfilePhone" min="-2" pref="165" max="-2" attributes="0"/>
                               </Group>
                           </Group>
-                          <EmptySpace pref="248" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>

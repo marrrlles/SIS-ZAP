@@ -28,7 +28,7 @@ public class PurchasesDao {
 
     //Registrar compra
     public boolean registerPurchaseQuery(int supplier_id, int employee_id, double total) {
-        String query = "INSERT INTO purchases (suppler_id, employee_id, total, created) VALUES (?,?,?,?)";
+        String query = "INSERT INTO purchases (supplier_id, employee_id, total, created) VALUES (?,?,?,?)";
         Timestamp dateTime = new Timestamp(new Date().getTime());
 
         try {
@@ -49,7 +49,7 @@ public class PurchasesDao {
 
     //Registrar detalles de la compra
     public boolean registerPurchaseDetailQuery(int purchase_id, double purchase_price, int purchase_amount, double purchase_subtotal, int product_id) {
-        String query = "INSERT INTO purchases_details (purchase_id, purchase_price, purchase_amount, purchase_subtotal, purchase_date, purchase_id) VALUES (?,?,?,?,?,?)";
+        String query = "INSERT INTO purchase_details (purchase_id, purchase_price, purchase_amount, purchase_subtotal, product_id) VALUES (?,?,?,?,?)";
         Timestamp dateTime = new Timestamp(new Date().getTime());
 
         try {
@@ -59,8 +59,7 @@ public class PurchasesDao {
             pst.setDouble(2, purchase_price);
             pst.setInt(3, purchase_amount);
             pst.setDouble(4, purchase_subtotal);
-            pst.setTimestamp(5, dateTime);
-            pst.setInt(6, product_id);
+            pst.setInt(5, product_id);
 
             pst.execute();
             return true;

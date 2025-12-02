@@ -72,16 +72,16 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
 //            views.panelBtnEmployees.setBackground(new Color (227,218,201));
 //        }
         else if(e.getSource() == views.jLabelEmployees){
-            views.panelBtnSuppliers.setBackground(new Color (227,218,201));
+            views.panelBtnEmployees.setBackground(new Color (227,218,201));
         }
         else if(e.getSource() == views.jLabelSuppliers){
-            views.panelBtnCategories.setBackground(new Color (227,218,201));
+            views.panelBtnSuppliers.setBackground(new Color (227,218,201));
         }
         else if(e.getSource () == views.jLabelCategories){
-            views.panelBtnReports.setBackground(new Color (227,218,201));
+            views.panelBtnCategories.setBackground(new Color (227,218,201));
         }
         else if(e.getSource() == views. jLabelReports){
-            views.panelBtnSettings.setBackground(new Color (227,218,201));
+            views.panelBtnReports.setBackground(new Color (227,218,201));
         }
         else if( e.getSource() == views.jLabelSettings){
             views.panelBtnSettings.setBackground(new Color (227,218,201));
@@ -104,16 +104,16 @@ public class SettingsControllers  implements MouseListener{ //implementar los ev
 //            views.panelBtnEmployees.setBackground(new Color (140,113,97));
 //        }
         else if(e.getSource() == views.jLabelEmployees){
-            views.panelBtnSuppliers.setBackground(new Color (140,113,97));
+            views.panelBtnEmployees.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelCategories){
-            views.panelBtnReports.setBackground(new Color (140,113,97));
+            views.panelBtnCategories.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelSuppliers){
-            views.panelBtnCategories.setBackground(new Color(140,113,97));
+            views.panelBtnSuppliers.setBackground(new Color(140,113,97));
         }
         else if(e.getSource() == views.jLabelReports){
-            views.panelBtnSettings.setBackground(new Color (140,113,97));
+            views.panelBtnReports.setBackground(new Color (140,113,97));
         }
         else if(e.getSource() == views.jLabelSettings){
             views.panelBtnSettings.setBackground(new Color (140,113,97));

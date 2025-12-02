@@ -1,5 +1,7 @@
 package Controllers;
 
+import Models.Categories;
+import Models.DynamicComboBox;
 import static Models.EmployeesDao.role_user;
 import Models.Suppliers;
 import Models.SuppliersDao;
@@ -40,6 +42,7 @@ public class SuppliersController implements ActionListener, MouseListener, KeyLi
         this.views.btnSupplierCancel.addActionListener(this);
         //Label Proveedores
         this.views.jLabelSuppliers.addMouseListener(this);
+        getSupplierName();
     }
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -219,6 +222,17 @@ public class SuppliersController implements ActionListener, MouseListener, KeyLi
             i=i-1;
         }
     }
+    
+       //Mostrar el nombre de proveedores
+    public void getSupplierName(){
+        List<Suppliers> list = supplierDao.listSuppliersQuery(views.txtSuppliersSearch.getText());
+        for(int i = 0; i < list.size(); i++){
+            int id = list.get(i).getId();
+            String name = list.get(i).getName();
+            views.cmbPurchaseSuppliers.addItem(new DynamicComboBox(id,name));
+        }
+    }
+    
     
     
 }

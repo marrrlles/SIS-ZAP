@@ -1,12 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Views;
 
 import Controllers.CategoriesController;
 import Controllers.EmployeesController;
 import Controllers.ProductsController;
+import Controllers.PurchasesController;
 import Controllers.SettingsControllers;
 import Controllers.SuppliersController;
 import Models.Categories;
@@ -17,6 +14,8 @@ import static Models.EmployeesDao.Name_user;
 import static Models.EmployeesDao.role_user;
 import Models.Products;
 import Models.ProductsDao;
+import Models.Purchases;
+import Models.PurchasesDao;
 import Models.Suppliers;
 import Models.SuppliersDao;
 
@@ -24,6 +23,7 @@ import Models.SuppliersDao;
  *
  * @author lesly
  */
+
 public class SystemView extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SystemView.class.getName());
@@ -33,15 +33,18 @@ public class SystemView extends javax.swing.JFrame {
     Employees employee = new Employees();
     EmployeesDao employeesDao = new EmployeesDao();
     //Proveedores
-    Suppliers supplier= new Suppliers();
-    SuppliersDao supplierDao= new SuppliersDao();
+    Suppliers supplier = new Suppliers();
+    SuppliersDao supplierDao = new SuppliersDao();
     //Categoria
     Categories category = new Categories();
     CategoriesDao categoryDao = new CategoriesDao();
     //Productos
     Products product = new Products();
     ProductsDao productDao = new ProductsDao();
-    
+    //Compras
+    Purchases purchase = new Purchases();
+    PurchasesDao purchasesDao = new PurchasesDao();
+
 
     public SystemView() {
         initComponents();
@@ -68,11 +71,14 @@ public class SystemView extends javax.swing.JFrame {
         //Controlador de Productos
         ProductsController product_section = new ProductsController(product, productDao, this) {};
         product_section.listAllProducts();
+        // Controlador de Compras
+        PurchasesController purchase_section = new PurchasesController(purchase, purchasesDao, this);
+
     }
 
-    public String titleInterface(){
-        setTitle("Panel-"+role_user);
-        label_name_employee.setText(Name_user);
+    public String titleInterface() {
+        setTitle("Panel - " + role_user);
+        label_name_employee.setText(Name_user);  
         label_name_rol.setText(role_user);
         return role_user.trim();
     }
@@ -151,7 +157,7 @@ public class SystemView extends javax.swing.JFrame {
         btnRemovePurchase = new javax.swing.JButton();
         btnNewPurchase = new javax.swing.JButton();
         jScrollPaneShoppping = new javax.swing.JScrollPane();
-        TableShopping = new javax.swing.JTable();
+        tableCompras = new javax.swing.JTable();
         panelSales = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jLabelSalesProductCode = new javax.swing.JLabel();
@@ -179,7 +185,7 @@ public class SystemView extends javax.swing.JFrame {
         btnSalesDelete = new javax.swing.JButton();
         btnSalesNew = new javax.swing.JButton();
         tableSales = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tableVentas = new javax.swing.JTable();
         panelEmployees = new javax.swing.JPanel();
         panelEmployeesEdit = new javax.swing.JPanel();
         jLabelEmployeeId = new javax.swing.JLabel();
@@ -313,12 +319,12 @@ public class SystemView extends javax.swing.JFrame {
             panelBtnPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelBtnPurchasesLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabelPurchases, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addComponent(jLabelPurchases, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnPurchasesLayout.setVerticalGroup(
             panelBtnPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelPurchases, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelPurchases, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         panelBotones.add(panelBtnPurchases, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 200, 35));
@@ -337,12 +343,12 @@ public class SystemView extends javax.swing.JFrame {
             panelBtnEmployeesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnEmployeesLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabelEmployees, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addComponent(jLabelEmployees, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnEmployeesLayout.setVerticalGroup(
             panelBtnEmployeesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelEmployees, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelEmployees, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         panelBotones.add(panelBtnEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 200, 35));
@@ -361,7 +367,7 @@ public class SystemView extends javax.swing.JFrame {
             panelBtnSuppliersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnSuppliersLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabelSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addComponent(jLabelSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnSuppliersLayout.setVerticalGroup(
@@ -384,13 +390,13 @@ public class SystemView extends javax.swing.JFrame {
         panelBtnCategoriesLayout.setHorizontalGroup(
             panelBtnCategoriesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnCategoriesLayout.createSequentialGroup()
-                .addContainerGap(26, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabelCategories, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         panelBtnCategoriesLayout.setVerticalGroup(
             panelBtnCategoriesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelCategories, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelCategories, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         panelBotones.add(panelBtnCategories, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 320, 200, 35));
@@ -409,7 +415,7 @@ public class SystemView extends javax.swing.JFrame {
             panelBtnReportsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBtnReportsLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabelReports, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addComponent(jLabelReports, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnReportsLayout.setVerticalGroup(
@@ -438,7 +444,7 @@ public class SystemView extends javax.swing.JFrame {
         );
         panelBtnSettingsLayout.setVerticalGroup(
             panelBtnSettingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelSettings, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelSettings, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         panelBotones.add(panelBtnSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 440, 200, 35));
@@ -457,12 +463,12 @@ public class SystemView extends javax.swing.JFrame {
             panelBtnSalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelBtnSalesLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabelSales, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addComponent(jLabelSales, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelBtnSalesLayout.setVerticalGroup(
             panelBtnSalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabelSales, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+            .addComponent(jLabelSales, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         panelBotones.add(panelBtnSales, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 200, 35));
@@ -472,9 +478,9 @@ public class SystemView extends javax.swing.JFrame {
         panelLogo.setBackground(new java.awt.Color(140, 113, 97));
         panelLogo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabelLogo.setBackground(new java.awt.Color(140, 113, 97));
-        jLabelLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/Zap.png"))); // NOI18N
-        panelLogo.add(jLabelLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 220, 150));
+        jLabelLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/zapateria1.png"))); // NOI18N
+        panelLogo.add(jLabelLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, 100));
 
         getContentPane().add(panelLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, 100));
 
@@ -618,7 +624,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(txtProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtProductPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 130, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
                         .addComponent(jLabelCategory)
@@ -642,7 +648,7 @@ public class SystemView extends javax.swing.JFrame {
                             .addComponent(btnUpdateProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnDeleteProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(btnCancelProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -670,7 +676,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtProductID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnDeleteProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnCancelProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(23, 23, 23))
         );
@@ -723,6 +729,11 @@ public class SystemView extends javax.swing.JFrame {
         jLabelPurchasesSupplier.setText("Proveedor:");
 
         txtPurchaseProductCode.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        txtPurchaseProductCode.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPurchaseProductCodeActionPerformed(evt);
+            }
+        });
 
         txtPurchaseProductName.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
 
@@ -791,11 +802,11 @@ public class SystemView extends javax.swing.JFrame {
             .addGroup(panelNewPurchasesLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabelPurchasesProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelPurchasesProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelPurchasesProductQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelPurchasesSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15)
+                    .addComponent(jLabelPurchasesSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelPurchasesProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtPurchaseProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtPurchaseProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -819,7 +830,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(btnRemovePurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnConfirmPurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddProductToBuy, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(55, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelNewPurchasesLayout.setVerticalGroup(
             panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -831,7 +842,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelPurchasePrice)
                     .addComponent(txtPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddProductToBuy, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(29, 29, 29)
+                .addGap(33, 33, 33)
                 .addGroup(panelNewPurchasesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelPurchasesProductName)
                     .addComponent(txtPurchaseProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -852,13 +863,13 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelPurchaseTotalPay)
                     .addComponent(txtPurchasesTotalPay, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNewPurchase, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(75, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         panelShopping.add(panelNewPurchases, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 310));
 
-        TableShopping.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        TableShopping.setModel(new javax.swing.table.DefaultTableModel(
+        tableCompras.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        tableCompras.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -866,7 +877,7 @@ public class SystemView extends javax.swing.JFrame {
                 "Producto", "Precio", "Cantidad", "Subtotal", "Total", "Proveedor"
             }
         ));
-        jScrollPaneShoppping.setViewportView(TableShopping);
+        jScrollPaneShoppping.setViewportView(tableCompras);
 
         panelShopping.add(jScrollPaneShoppping, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 350, 920, 140));
 
@@ -1041,7 +1052,7 @@ public class SystemView extends javax.swing.JFrame {
 
         panelSales.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 315));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tableVentas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -1057,7 +1068,7 @@ public class SystemView extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableSales.setViewportView(jTable1);
+        tableSales.setViewportView(tableVentas);
 
         panelSales.add(tableSales, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 350, 910, 130));
 
@@ -1172,13 +1183,13 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(txtEmployeePhone, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtEmployeeEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtEmployeePassword, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 106, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(panelEmployeesEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnEmployeeCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEmployeeDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEmployeeUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEmployeeRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(84, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelEmployeesEditLayout.setVerticalGroup(
             panelEmployeesEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1326,7 +1337,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelSupplierPhone)
                     .addComponent(jLabelSupplierEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelSupplierName, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(panelSuppliersEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelSuppliersEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(txtSupplierPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1355,7 +1366,7 @@ public class SystemView extends javax.swing.JFrame {
                                 .addGap(108, 108, 108)
                                 .addComponent(btnSupplierRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addComponent(btnSupplierCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelSuppliersEditLayout.setVerticalGroup(
             panelSuppliersEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1386,7 +1397,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabelSupplierEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSupplierEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSupplierCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         panelSuppliers.add(panelSuppliersEdit, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 270));
@@ -1475,7 +1486,7 @@ public class SystemView extends javax.swing.JFrame {
                         .addGroup(panelCategoryEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(panelCategoryEditLayout.createSequentialGroup()
                                 .addComponent(txtCategoryName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 91, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btnCategoryUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(panelCategoryEditLayout.createSequentialGroup()
                                 .addComponent(txtCategoryID, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1502,7 +1513,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(btnCategoryUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(29, 29, 29)
                 .addComponent(btnCategoryDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btn_cancel_category, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -1681,7 +1692,7 @@ public class SystemView extends javax.swing.JFrame {
                         .addComponent(jLabelProfielPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(txtProfilePhone, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(248, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelProfileEditLayout.setVerticalGroup(
             panelProfileEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1802,33 +1813,36 @@ public class SystemView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbEmployeeRoleActionPerformed
 
+    private void txtPurchaseProductCodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPurchaseProductCodeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPurchaseProductCodeActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+    /* Set the Nimbus look and feel */
+    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
+     */
+    try {
+        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            if ("Nimbus".equals(info.getName())) {
+                javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                break;
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new SystemView().setVisible(true));
+    } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+        logger.log(java.util.logging.Level.SEVERE, null, ex);
     }
+    //</editor-fold>
+
+    /* Create and display the form */
+    java.awt.EventQueue.invokeLater(() -> new SystemView().setVisible(true));
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    public javax.swing.JTable TableShopping;
     public javax.swing.JButton btnAddProductToBuy;
     public javax.swing.JButton btnCancelProduct;
     public javax.swing.JButton btnCategoryDelete;
@@ -1857,7 +1871,7 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JButton btn_cancel_category;
     public javax.swing.JComboBox<String> cmbEmployeeRole;
     public javax.swing.JComboBox<Object> cmbProductCategory;
-    public javax.swing.JComboBox<String> cmbPurchaseSuppliers;
+    public javax.swing.JComboBox<Object> cmbPurchaseSuppliers;
     public javax.swing.JComboBox<String> cmbSupplierCity;
     public javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
@@ -1890,15 +1904,15 @@ public class SystemView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelProfileName;
     private javax.swing.JLabel jLabelProfileNewPassword;
     private javax.swing.JLabel jLabelPurchaseHistory;
-    private javax.swing.JLabel jLabelPurchaseID;
-    private javax.swing.JLabel jLabelPurchasePrice;
-    private javax.swing.JLabel jLabelPurchaseSubtotal;
-    private javax.swing.JLabel jLabelPurchaseTotalPay;
+    public javax.swing.JLabel jLabelPurchaseID;
+    public javax.swing.JLabel jLabelPurchasePrice;
+    public javax.swing.JLabel jLabelPurchaseSubtotal;
+    public javax.swing.JLabel jLabelPurchaseTotalPay;
     public javax.swing.JLabel jLabelPurchases;
-    private javax.swing.JLabel jLabelPurchasesProductCode;
-    private javax.swing.JLabel jLabelPurchasesProductName;
-    private javax.swing.JLabel jLabelPurchasesProductQuantity;
-    private javax.swing.JLabel jLabelPurchasesSupplier;
+    public javax.swing.JLabel jLabelPurchasesProductCode;
+    public javax.swing.JLabel jLabelPurchasesProductName;
+    public javax.swing.JLabel jLabelPurchasesProductQuantity;
+    public javax.swing.JLabel jLabelPurchasesSupplier;
     public javax.swing.JLabel jLabelReports;
     public javax.swing.JLabel jLabelSales;
     private javax.swing.JLabel jLabelSalesAmount;
@@ -1933,7 +1947,6 @@ public class SystemView extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPaneShoppping;
     private javax.swing.JScrollPane jScrollPaneSuppliers;
     public javax.swing.JTabbedPane jTabbedPane1;
-    public javax.swing.JTable jTable1;
     public javax.swing.JLabel label_name_employee;
     public javax.swing.JLabel label_name_rol;
     private javax.swing.JPanel panelBotones;
@@ -1963,10 +1976,12 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTable tableAllPurchases;
     public javax.swing.JTable tableAllSales;
     public javax.swing.JTable tableCategory;
+    public javax.swing.JTable tableCompras;
     public javax.swing.JTable tableEmployees;
     public javax.swing.JTable tableProducts;
     public javax.swing.JScrollPane tableSales;
     public javax.swing.JTable tableSuppliers;
+    public javax.swing.JTable tableVentas;
     public javax.swing.JTextField txtCategoryID;
     public javax.swing.JTextField txtCategoryName;
     public javax.swing.JTextField txtEmployeId;
