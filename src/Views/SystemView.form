@@ -1533,11 +1533,6 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="jLabelSalesAmount" min="-2" pref="95" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                  <Component id="txtSalesAmount" min="-2" pref="165" max="-2" attributes="0"/>
-                              </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="jLabelSalesProductCode" min="-2" pref="95" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
@@ -1549,44 +1544,47 @@
                                   <Component id="txtSalesProductName" min="-2" pref="165" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="jLabelSalesCustomerID" min="-2" pref="95" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelSalesQuantity" alignment="0" min="-2" pref="95" max="-2" attributes="0"/>
+                                      <Component id="jLabelSalesStock" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  </Group>
                                   <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                  <Component id="txtSalesCustomerID" min="-2" pref="165" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="txtSalesStock" min="-2" pref="165" max="-2" attributes="0"/>
+                                      <Component id="txtSalesQuantity" min="-2" pref="165" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="jLabelSalesQuantity" min="-2" pref="95" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                  <Component id="txtSalesQuantity" min="-2" pref="165" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Group type="102" attributes="0">
+                                  <EmptySpace min="-2" pref="100" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabelSalesID" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jLabelSalesPrice" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jLabelSalesSubtotal" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
                               </Group>
+                              <Group type="102" alignment="1" attributes="0">
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="jLabelSalesAmount" min="-2" pref="95" max="-2" attributes="0"/>
+                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="txtSalesID" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
+                              <Component id="txtSalesPrice" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
+                              <Component id="txtSalesSubtotal" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
+                              <Component id="txtSalesAmount" min="-2" pref="165" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="100" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jLabelSalesID" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesPrice" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesSubtotal" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesStock" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesCustomerName" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="btnSalesNew" min="-2" pref="105" max="-2" attributes="0"/>
+                              <Component id="btnSalesDelete" min="-2" pref="105" max="-2" attributes="0"/>
+                              <Component id="btnSalesBuy" min="-2" pref="105" max="-2" attributes="0"/>
+                              <Component id="btnSalesAdd" min="-2" pref="105" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="txtSalesCustomerName" min="-2" pref="165" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtSalesID" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
-                                      <Component id="txtSalesPrice" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
-                                      <Component id="txtSalesSubtotal" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
-                                      <Component id="txtSalesStock" alignment="0" min="-2" pref="165" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="btnSalesNew" min="-2" pref="105" max="-2" attributes="0"/>
-                                      <Component id="btnSalesDelete" min="-2" pref="105" max="-2" attributes="0"/>
-                                      <Component id="btnSalesBuy" min="-2" pref="105" max="-2" attributes="0"/>
-                                      <Component id="btnSalesAdd" min="-2" pref="105" max="-2" attributes="0"/>
-                                  </Group>
-                              </Group>
-                          </Group>
-                          <EmptySpace max="32767" attributes="0"/>
+                          <EmptySpace pref="38" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -1619,20 +1617,13 @@
                           </Group>
                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabelSalesCustomerID" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesStock" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="txtSalesCustomerID" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="txtSalesStock" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="btnSalesNew" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                          </Group>
-                          <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabelSalesAmount" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="jLabelSalesCustomerName" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                              <Component id="jLabelSalesStock" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                               <Component id="txtSalesAmount" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="txtSalesCustomerName" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                              <Component id="jLabelSalesAmount" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace max="32767" attributes="0"/>
+                          <EmptySpace pref="77" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -1662,20 +1653,12 @@
                     <Property name="text" type="java.lang.String" value="Cantidad:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabelSalesCustomerID">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Times New Roman" size="14" style="1"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="ID Cliente:"/>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JLabel" name="jLabelSalesAmount">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Times New Roman" size="14" style="1"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Monto adeudo:"/>
+                    <Property name="text" type="java.lang.String" value="Total:"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabelSalesID">
@@ -1710,14 +1693,6 @@
                     <Property name="text" type="java.lang.String" value="Stock:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabelSalesCustomerName">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Times New Roman" size="14" style="1"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="Nombre Cliente:"/>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JTextField" name="txtSalesProductCode">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtSalesProductCodeActionPerformed"/>
@@ -1735,11 +1710,6 @@
                   </AuxValues>
                 </Component>
                 <Component class="javax.swing.JTextField" name="txtSalesQuantity">
-                  <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
-                  </AuxValues>
-                </Component>
-                <Component class="javax.swing.JTextField" name="txtSalesCustomerID">
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
                   </AuxValues>
@@ -1784,14 +1754,6 @@
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
                   </AuxValues>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtSalesCustomerName">
-                  <Properties>
-                    <Property name="editable" type="boolean" value="false"/>
-                  </Properties>
-                  <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
-                  </AuxValues>
-                </Component>
                 <Component class="javax.swing.JButton" name="btnSalesAdd">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -1814,11 +1776,14 @@
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Times New Roman" size="14" style="1"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Comprar"/>
+                    <Property name="text" type="java.lang.String" value="Venta"/>
                     <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
                       <Color id="Hand Cursor"/>
                     </Property>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSalesBuyActionPerformed"/>
+                  </Events>
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
                   </AuxValues>
@@ -1866,25 +1831,19 @@
 
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
-                <Component class="javax.swing.JTable" name="tableVentas">
+                <Component class="javax.swing.JTable" name="sales_table">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="6" rowCount="0">
+                      <Table columnCount="5" rowCount="0">
                         <Column editable="false" title="ID Producto" type="java.lang.Object"/>
                         <Column editable="false" title="Nombre" type="java.lang.Object"/>
                         <Column editable="false" title="Cantidad" type="java.lang.Object"/>
                         <Column editable="false" title="Precio de venta" type="java.lang.Object"/>
                         <Column editable="false" title="Subtotal" type="java.lang.Object"/>
-                        <Column editable="false" title="Cliente" type="java.lang.Object"/>
                       </Table>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
-                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
-                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>
@@ -3201,9 +3160,8 @@
                 <Component class="javax.swing.JTable" name="tableAllSales">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="5" rowCount="0">
+                      <Table columnCount="4" rowCount="0">
                         <Column editable="false" title="Factura de venta" type="java.lang.Object"/>
-                        <Column editable="false" title="Cliente" type="java.lang.Object"/>
                         <Column editable="false" title="Empleado" type="java.lang.Object"/>
                         <Column editable="false" title="Total" type="java.lang.Object"/>
                         <Column editable="false" title="Fecha de venta" type="java.lang.Object"/>
@@ -3211,11 +3169,6 @@
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
-                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
-                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>

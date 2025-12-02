@@ -4,6 +4,7 @@ import Controllers.CategoriesController;
 import Controllers.EmployeesController;
 import Controllers.ProductsController;
 import Controllers.PurchasesController;
+import Controllers.SalesController;
 import Controllers.SettingsControllers;
 import Controllers.SuppliersController;
 import Models.Categories;
@@ -16,6 +17,8 @@ import Models.Products;
 import Models.ProductsDao;
 import Models.Purchases;
 import Models.PurchasesDao;
+import Models.Sales;
+import Models.SalesDao;
 import Models.Suppliers;
 import Models.SuppliersDao;
 
@@ -44,6 +47,9 @@ public class SystemView extends javax.swing.JFrame {
     //Compras
     Purchases purchase = new Purchases();
     PurchasesDao purchasesDao = new PurchasesDao();
+    //ventas
+    Sales sales=new Sales();
+    SalesDao salesDao= new SalesDao();
 
 
     public SystemView() {
@@ -73,6 +79,8 @@ public class SystemView extends javax.swing.JFrame {
         product_section.listAllProducts();
         // Controlador de Compras
         PurchasesController purchase_section = new PurchasesController(purchase, purchasesDao, this);
+        //Ventas
+        SalesController salesSection= new SalesController(sales, salesDao, this);
 
     }
 
@@ -163,29 +171,25 @@ public class SystemView extends javax.swing.JFrame {
         jLabelSalesProductCode = new javax.swing.JLabel();
         jLabelSalesProductName = new javax.swing.JLabel();
         jLabelSalesQuantity = new javax.swing.JLabel();
-        jLabelSalesCustomerID = new javax.swing.JLabel();
         jLabelSalesAmount = new javax.swing.JLabel();
         jLabelSalesID = new javax.swing.JLabel();
         jLabelSalesPrice = new javax.swing.JLabel();
         jLabelSalesSubtotal = new javax.swing.JLabel();
         jLabelSalesStock = new javax.swing.JLabel();
-        jLabelSalesCustomerName = new javax.swing.JLabel();
         txtSalesProductCode = new javax.swing.JTextField();
         txtSalesProductName = new javax.swing.JTextField();
         txtSalesQuantity = new javax.swing.JTextField();
-        txtSalesCustomerID = new javax.swing.JTextField();
         txtSalesAmount = new javax.swing.JTextField();
         txtSalesID = new javax.swing.JTextField();
         txtSalesPrice = new javax.swing.JTextField();
         txtSalesSubtotal = new javax.swing.JTextField();
         txtSalesStock = new javax.swing.JTextField();
-        txtSalesCustomerName = new javax.swing.JTextField();
         btnSalesAdd = new javax.swing.JButton();
         btnSalesBuy = new javax.swing.JButton();
         btnSalesDelete = new javax.swing.JButton();
         btnSalesNew = new javax.swing.JButton();
         tableSales = new javax.swing.JScrollPane();
-        tableVentas = new javax.swing.JTable();
+        sales_table = new javax.swing.JTable();
         panelEmployees = new javax.swing.JPanel();
         panelEmployeesEdit = new javax.swing.JPanel();
         jLabelEmployeeId = new javax.swing.JLabel();
@@ -897,11 +901,8 @@ public class SystemView extends javax.swing.JFrame {
         jLabelSalesQuantity.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelSalesQuantity.setText("Cantidad:");
 
-        jLabelSalesCustomerID.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelSalesCustomerID.setText("ID Cliente:");
-
         jLabelSalesAmount.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelSalesAmount.setText("Monto adeudo:");
+        jLabelSalesAmount.setText("Total:");
 
         jLabelSalesID.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelSalesID.setText("ID:");
@@ -914,9 +915,6 @@ public class SystemView extends javax.swing.JFrame {
 
         jLabelSalesStock.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabelSalesStock.setText("Stock:");
-
-        jLabelSalesCustomerName.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jLabelSalesCustomerName.setText("Nombre Cliente:");
 
         txtSalesProductCode.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -936,8 +934,6 @@ public class SystemView extends javax.swing.JFrame {
 
         txtSalesStock.setEditable(false);
 
-        txtSalesCustomerName.setEditable(false);
-
         btnSalesAdd.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         btnSalesAdd.setText("Agregar");
         btnSalesAdd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -948,8 +944,13 @@ public class SystemView extends javax.swing.JFrame {
         });
 
         btnSalesBuy.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        btnSalesBuy.setText("Comprar");
+        btnSalesBuy.setText("Venta");
         btnSalesBuy.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSalesBuy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSalesBuyActionPerformed(evt);
+            }
+        });
 
         btnSalesDelete.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         btnSalesDelete.setText("Borrar");
@@ -967,10 +968,6 @@ public class SystemView extends javax.swing.JFrame {
                 .addGap(20, 20, 20)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabelSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)
-                        .addComponent(txtSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabelSalesProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(15, 15, 15)
                         .addComponent(txtSalesProductCode, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -979,36 +976,37 @@ public class SystemView extends javax.swing.JFrame {
                         .addGap(15, 15, 15)
                         .addComponent(txtSalesProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabelSalesCustomerID, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)
-                        .addComponent(txtSalesCustomerID, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabelSalesQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)
-                        .addComponent(txtSalesQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(100, 100, 100)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabelSalesID)
-                    .addComponent(jLabelSalesPrice)
-                    .addComponent(jLabelSalesSubtotal)
-                    .addComponent(jLabelSalesStock)
-                    .addComponent(jLabelSalesCustomerName))
-                .addGap(5, 5, 5)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtSalesCustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtSalesID, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtSalesPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtSalesSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtSalesStock, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabelSalesQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabelSalesStock))
+                        .addGap(15, 15, 15)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtSalesStock, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtSalesQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(100, 100, 100)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnSalesNew, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnSalesDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnSalesBuy, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnSalesAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabelSalesID)
+                            .addComponent(jLabelSalesPrice)
+                            .addComponent(jLabelSalesSubtotal))
+                        .addGap(51, 51, 51))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabelSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtSalesID, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSalesPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSalesSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(100, 100, 100)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnSalesNew, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSalesDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSalesBuy, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSalesAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(38, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1036,39 +1034,33 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(btnSalesDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelSalesCustomerID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelSalesStock, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtSalesCustomerID, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSalesStock, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSalesNew, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelSalesCustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSalesNew, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelSalesStock, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtSalesCustomerName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jLabelSalesAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(77, Short.MAX_VALUE))
         );
 
         panelSales.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 20, 920, 315));
 
-        tableVentas.setModel(new javax.swing.table.DefaultTableModel(
+        sales_table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID Producto", "Nombre", "Cantidad", "Precio de venta", "Subtotal", "Cliente"
+                "ID Producto", "Nombre", "Cantidad", "Precio de venta", "Subtotal"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        tableSales.setViewportView(tableVentas);
+        tableSales.setViewportView(sales_table);
 
         panelSales.add(tableSales, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 350, 910, 130));
 
@@ -1578,11 +1570,11 @@ public class SystemView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Factura de venta", "Cliente", "Empleado", "Total", "Fecha de venta"
+                "Factura de venta", "Empleado", "Total", "Fecha de venta"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -1817,6 +1809,10 @@ public class SystemView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPurchaseProductCodeActionPerformed
 
+    private void btnSalesBuyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalesBuyActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSalesBuyActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1916,8 +1912,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JLabel jLabelReports;
     public javax.swing.JLabel jLabelSales;
     private javax.swing.JLabel jLabelSalesAmount;
-    private javax.swing.JLabel jLabelSalesCustomerID;
-    private javax.swing.JLabel jLabelSalesCustomerName;
     private javax.swing.JLabel jLabelSalesID;
     private javax.swing.JLabel jLabelSalesPrice;
     private javax.swing.JLabel jLabelSalesProductCode;
@@ -1973,6 +1967,7 @@ public class SystemView extends javax.swing.JFrame {
     private javax.swing.JPanel panelSuperior;
     private javax.swing.JPanel panelSuppliers;
     private javax.swing.JPanel panelSuppliersEdit;
+    public javax.swing.JTable sales_table;
     public javax.swing.JTable tableAllPurchases;
     public javax.swing.JTable tableAllSales;
     public javax.swing.JTable tableCategory;
@@ -1981,7 +1976,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTable tableProducts;
     public javax.swing.JScrollPane tableSales;
     public javax.swing.JTable tableSuppliers;
-    public javax.swing.JTable tableVentas;
     public javax.swing.JTextField txtCategoryID;
     public javax.swing.JTextField txtCategoryName;
     public javax.swing.JTextField txtEmployeId;
@@ -2012,8 +2006,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTextField txtPurchaseSubtotal;
     public javax.swing.JTextField txtPurchasesTotalPay;
     public javax.swing.JTextField txtSalesAmount;
-    public javax.swing.JTextField txtSalesCustomerID;
-    public javax.swing.JTextField txtSalesCustomerName;
     public javax.swing.JTextField txtSalesID;
     public javax.swing.JTextField txtSalesPrice;
     public javax.swing.JTextField txtSalesProductCode;
