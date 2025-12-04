@@ -8,9 +8,9 @@ import java.sql.SQLException;
 public class ConnectionMySQL {
 
     //variables para la conexión de la bbd
-    private String database_name = "zap-sis-database"; //definir una conexión como nula
-    private String user = "root";
-    private String password = "Karlo2024!";
+    private String database_name = "zap_sis_database"; //definir una conexión como nula
+    private String user = "Les";
+    private String password = "Saotome.";
     private String url = "jdbc:mysql://localhost:3306/" + database_name;
     ////////
     

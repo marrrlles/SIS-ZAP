@@ -239,7 +239,7 @@ public class EmployeesDao {
     // Change password
     public boolean updateEmployeePassword(Employees employee){
         //String query = "UPDATE employees SET password = ? WHERE userName = '" + userName_user + "'"; //actualizar contraseña solo si el usario es el que esta en sesión
-        String query = "UPDATE employess SET password = ? WHERE userName = '"+ userName_user + "'";
+        String query = "UPDATE employees     SET password = ? WHERE userName = '"+ userName_user + "'";
         try {
             conn = cn.getConnection();
             pst = conn.prepareStatement(query);
