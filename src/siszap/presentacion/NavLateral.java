@@ -42,12 +42,15 @@ public class NavLateral extends JPanel {
         add(logo);
 
         // ── Ítems de menú ─────────────────────────────────────────────────────
-        agregarItem("🏠  Dashboard",   "dashboard",   true);
+        agregarItem("🏠  Inicio",   "inicio",   true);
+        agregarItem("  Dashboard", "dashboard",     true);
         agregarItem("👟  Productos",   "productos",   true);
         agregarItem("🛒  Ventas",      "ventas",      true);
+        agregarItem("👤  Clientes",    "clientes",    true);
 
         // Solo Administrador
         if (Sesion.esAdministrador()) {
+            agregarItem("📊  Reportes", "reportes", true);
             agregarItem("👥  Usuarios",  "usuarios",  true);
         }
 
